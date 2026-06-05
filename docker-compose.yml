@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+
+  mysql-db:
+    image: mysql:8.0
+    container_name: tinyurl-mysql-container
+    environment:
+      MYSQL_ROOT_PASSWORD: secret_docker_password
+      MYSQL_DATABASE: tinyurl_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+  tinyurl-app:
+    build: .
+    container_name: tinyurl-java-container
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql-db
+    environment:
+
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/tinyurl_db?createDatabaseIfNotExist=true
+      LOCAL_DB_USERNAME: root
+      LOCAL_DB_PASSWORD: secret_docker_password
+
+volumes:
+  mysql_data:

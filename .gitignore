@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Docker temporary files and local volumes
+.docker/
+mysql_data/
